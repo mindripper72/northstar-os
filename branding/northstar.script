@@ -1,0 +1,37 @@
+# Northstar OS boot screen.
+# A four point star in the middle, with a thin ring that turns around it while
+# the system starts. The ring is drawn as 16 pictures, shown one after another.
+
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+
+ring_images = [
+  Image("ring-01.png"), Image("ring-02.png"), Image("ring-03.png"), Image("ring-04.png"),
+  Image("ring-05.png"), Image("ring-06.png"), Image("ring-07.png"), Image("ring-08.png"),
+  Image("ring-09.png"), Image("ring-10.png"), Image("ring-11.png"), Image("ring-12.png"),
+  Image("ring-13.png"), Image("ring-14.png"), Image("ring-15.png"), Image("ring-16.png")
+];
+
+ring_sprite = Sprite(ring_images[0]);
+ring_sprite.SetPosition(screen_width / 2 - 130, screen_height / 2 - 130, 10);
+
+mark = Image("northstar-mark.png");
+mark_sprite = Sprite(mark);
+mark_sprite.SetPosition(screen_width / 2 - mark.GetWidth() / 2, screen_height / 2 - mark.GetHeight() / 2, 11);
+
+tick = 0;
+frame = 0;
+
+fun refresh_callback() {
+  tick = tick + 1;
+  if (tick >= 3) {
+    tick = 0;
+    frame = frame + 1;
+    if (frame >= 16) {
+      frame = 0;
+    }
+    ring_sprite.SetImage(ring_images[frame]);
+  }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);

@@ -1,0 +1,4 @@
+# Build output of make-release.sh.
+# The zip is attached to the GitHub release, not committed.
+northstar-kit-*.zip
+SHA256SUMS

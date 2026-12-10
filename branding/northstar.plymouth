@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Northstar OS
+Description=Northstar OS boot screen with a turning ring
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/northstar
+ScriptFile=/usr/share/plymouth/themes/northstar/northstar.script

@@ -1,0 +1,184 @@
+Northstar OS 1.4 - how to install it
+===================================
+
+WHAT IS NORTHSTAR?
+Northstar OS is a look, not a new operating system. It makes Ubuntu look like a Mac:
+new colours, new icons, new font, a bar on top and a dock at the bottom.
+Northstar OS works on Ubuntu 24.04 LTS and on Ubuntu 26.04 LTS.
+Ubuntu stays Ubuntu underneath. It keeps getting Ubuntu updates and security fixes.
+
+WHAT YOU NEED
+- A VAIO FS14 laptop.
+- A USB stick with 8 GB or more. Everything on it will be erased.
+- Internet during the setup. The script downloads about 60 MB of theme files.
+- About 30 minutes.
+
+STEP 1 - PUT UBUNTU ON A USB STICK
+1. On any computer, download this file (about 6 GB):
+   https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso
+   If you use Ubuntu 24.04 instead, use this file:
+   https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.iso
+2. Download the program balenaEtcher from https://etcher.balena.io and install it.
+3. Open balenaEtcher. Click "Flash from file", pick the ISO file you downloaded.
+   Click "Select target", pick your USB stick. Click "Flash".
+   Wait until it says the flash is complete.
+   (An ISO file is a copy of the whole Ubuntu installer on one file.)
+
+STEP 2 - INSTALL UBUNTU ON THE VAIO
+1. Plug the USB stick into the VAIO. Turn the VAIO off. Turn it on.
+2. At once, press F11 again and again until a boot menu appears.
+   (F11 opens the boot menu on most VAIO laptops. If nothing happens, try F12 or Esc.)
+3. Pick the USB stick in the menu. Press Enter.
+4. Pick "Try or Install Ubuntu". Pick your language. Click "Install Ubuntu".
+5. Keep the default choices in the installer.
+6. Pick "Erase disk and install Ubuntu".
+   This deletes everything on the laptop. Save your files first.
+7. Pick your time zone and your name. Write down your username and your password.
+8. Wait for the install to finish. Click "Restart now". Take the USB stick out.
+
+STEP 3 - OPEN A TERMINAL AND UNZIP THIS FILE
+1. Log in to the new Ubuntu desktop.
+2. Copy the file northstar-kit-1.4.zip to the laptop. For example, put it on a USB stick
+   and copy it to your home folder.
+3. Right-click on an empty part of the desktop. Click "Open in Terminal".
+   (A terminal is a black window where you type commands.)
+4. Type these two lines. Press Enter after each line:
+
+   sudo apt install unzip
+   unzip northstar-kit-1.4.zip -d northstar-kit
+
+   The first line installs a small tool that opens zip files. Type your password
+   when it asks. The password does not show while you type. That is normal.
+   The second line puts the Northstar OS files in a folder named northstar-kit.
+
+STEP 4 - START THE SETUP
+1. In the same terminal, type this line and press Enter:
+
+   cd ~/northstar-kit && sudo ./northstar-setup.sh
+
+   Your password is asked again. The script then installs packages, downloads the
+   theme files, and changes the desktop. It takes 5 to 15 minutes.
+   It can look stuck while it builds the theme. Wait.
+
+   The script also renames the boot menu. The boot menu is the text list you see
+   when the laptop starts. It then says "Northstar OS" instead of "Ubuntu".
+   It only changes the name. To keep the Ubuntu name, type this line instead of
+   the one above:
+
+   cd ~/northstar-kit && sudo NORTHSTAR_BOOT_NAME=0 ./northstar-setup.sh
+2. At the end the script prints a short check list. Every line should start with OK.
+   A line that starts with FAIL tells you what did not take effect. Restart the
+   laptop and run the script again. Then you see this line:
+
+   Northstar OS 1.4: done, log out and back in
+3. Log out and log in again. The new look appears.
+
+The first line the script prints shows the kit version, for example:
+   Northstar OS 1.4 kit, built 2026-12-10. Supports Ubuntu 24.04 and 26.04 LTS.
+If that line shows an older number, you have an old copy of the kit. Download the
+zip again.
+
+If the script stops with a line that starts with "NORTHSTAR ERROR:", it tells you what is
+wrong. Fix that one thing, then run the same command again. It is safe to run again.
+Finished downloads are kept in /var/cache/northstar, so a second run is faster.
+The script stops at the start if the Ubuntu version is not 24.04 or 26.04, and it
+prints the version it found.
+
+WHAT CHANGES ON THE DESKTOP
+- Colours: a light and a dark macOS-style theme. The dark theme is on.
+- Icons and mouse pointer: macOS-style icons and pointer.
+- Font: Inter, a clean modern font, for text and window titles.
+- Window buttons: close, minimise and maximise move to the left corner.
+- Top bar: a Northstar star at the left, with the application menu. Clock in the
+  middle. Tray icons on the right. The clock stays in the middle, as GNOME shows it.
+- Dock: the app dock moves to the bottom. It stays visible. Icons do not grow
+  when the mouse is over them.
+- Wallpapers: four new ones. The default is a dark night sky with the Northstar
+  star. A dark, a light and a night picture are in Settings > Appearance.
+- Boot menu name: the boot menu says "Northstar OS" instead of "Ubuntu".
+  Use NORTHSTAR_BOOT_NAME=0 to keep the Ubuntu name.
+- Login screen: the dark wallpaper and the Northstar OS name, instead of the
+  Ubuntu logo.
+- Boot screen: a Northstar OS star in white on black, with a thin ring that turns
+  around it while Ubuntu starts.
+- Firefox: macOS-style tabs and title bar. Start Firefox once before the setup,
+  so that Firefox has a profile to change.
+- Files (the file manager) uses the same theme and the left-side buttons.
+
+HOW TO UNDO IT
+1. Open a terminal.
+2. Type this line and press Enter. It removes Northstar OS and puts the standard Ubuntu
+   look back:
+
+   cd ~/northstar-kit && sudo ./northstar-uninstall.sh
+
+   Your password is asked. The script resets the colours, the font, the window
+   buttons, the dock and the wallpapers. It removes the theme, icon and cursor
+   files and the Firefox theme. It also takes out the Northstar OS login and boot screens,
+   and puts the old boot menu name back if you turned the rename on.
+   It takes about a minute, and it can look stuck while it rebuilds the boot file.
+   Wait.
+3. When you see this line, it is finished:
+
+   Northstar OS 1.4 removed: log out and back in, then restart the laptop
+
+4. Log out and log in again. Restart the laptop to clear the login and boot screens.
+5. The kit folder stays on disk. Delete it with:
+
+   rm -rf ~/northstar-kit
+
+To undo only the boot menu name, type this line and press Enter:
+
+   sudo cp /etc/default/grub.northstar-backup /etc/default/grub && sudo update-grub
+
+The setup saved the old file as /etc/default/grub.northstar-backup. If that file is
+gone, this line puts the standard Ubuntu name back:
+
+   sudo sed -i 's|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR=`( . /etc/os-release \&\& echo ${NAME} )`|' /etc/default/grub && sudo update-grub
+
+The uninstall script leaves the extra software (sassc, fonts-inter and the
+extensions). It does no harm. To remove part of it, type:
+   sudo apt remove sassc fonts-inter
+On Ubuntu 26.04 the dock and the tray icons come from one package named
+gnome-shell-ubuntu-extensions. Do not remove that package. The dock would go away.
+It is also fine to keep Northstar OS. Ubuntu updates still arrive, and Northstar OS stays.
+
+UBUNTU UPDATES STILL ARRIVE
+Northstar OS changes only the look. It does not touch the update system. Software updates,
+security fixes and the normal Ubuntu update messages keep working. Install them as
+usual. A big Ubuntu version upgrade (for example from 24.04 to 26.04) can reset some
+settings. The same script runs on 26.04, so run northstar-setup.sh again after an upgrade.
+
+IF SOMETHING IS MISSING AFTER THE SETUP
+- Theme not visible: log out and in again. The desktop loads themes at login.
+- Top bar menu missing: log out and in again. The desktop loads new parts at login.
+- Login wallpaper or name is the old one: restart the laptop. The login screen
+  reads these at start.
+- Boot screen shows the old picture: run sudo update-initramfs -u -k all and start
+  the laptop again.
+- Boot screen looks wrong: run sudo update-alternatives --config default.plymouth,
+  pick the Ubuntu theme (bgrt or spinner), then run sudo update-initramfs -u -k all.
+- Firefox looks the same: close every Firefox window, then open Firefox again.
+- Setup stops at a download: check the internet, then run the same command again.
+- Setup says the Ubuntu version is not supported: install Ubuntu 24.04 or 26.04.
+
+THE FINE PRINT
+- Northstar OS 1.4 is a themed Ubuntu 24.04 or 26.04. It is not made or supported by
+  Apple or Canonical.
+- The themes come from the free WhiteSur project by Vinceliuice (MIT/GPL licence).
+- The kit is free to use under the MIT licence. Read the file LICENSE.
+- The three wallpapers, the Northstar OS name picture, the star mark and the boot
+  screen were made for this kit and are free to use (CC0, public domain).
+- No Apple logo, Apple font or Apple file is used or installed by this kit.
+
+Files in this zip:
+- INSTALL.txt        this file
+- northstar-setup.sh    the setup script
+- northstar-uninstall.sh  the script that takes Northstar OS off again
+- wallpapers/        northstar-default.jpg, northstar-dark.jpg, northstar-light.jpg, northstar-night.jpg
+- branding/          the Northstar OS name picture and the boot screen files
+- README.md          the same information with more detail
+- preview-default.png  the default wallpaper picture, as shown in README.md
+- RELEASE-NOTES.md   what is new in this version
+- LICENSE            the MIT licence of this kit
+- northstar-iso-notes.md  how to build a full installer ISO later (optional)
