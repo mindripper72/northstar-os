@@ -11,7 +11,7 @@ The kit is small (under 1 MB of files) and needs no ISO build.
 
 ## What you need
 
-* A VAIO FS14 (or any 64-bit PC) with Ubuntu 24.04 LTS or 26.04 LTS **desktop**
+* Any 64-bit PCwith Ubuntu 24.04 LTS or 26.04 LTS **desktop**
   installed. Other Ubuntu releases stop the script with a clear error.
 * Internet access during setup (about 60 MB of downloads).
 * The Ubuntu login session running as your own user. Run the script from a terminal
